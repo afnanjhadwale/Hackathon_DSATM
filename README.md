@@ -1,318 +1,63 @@
-# 🌾 AGROSMART: AI-Powered Smart Irrigation and Water Management System
+[![AgroSmart station · DSATM   /   ESP32   /   TELEGRAM](docs/portfolio/banner.svg)](https://afnanjhadwale.github.io/#note-6)
 
-> Developed by **Afnan Jhadwale**, **Abhishek R**, **Darshan**, and **Prajwal**  
-> Hackathon 2025 Project  
-> Built on **ESP32**, combining IoT + AI + Web + Cloud + Telegram
+[![ESP32 build](https://github.com/afnanjhadwale/Hackathon_DSATM/actions/workflows/firmware.yml/badge.svg?branch=main)](https://github.com/afnanjhadwale/Hackathon_DSATM/actions/workflows/firmware.yml)
 
----
+[Project notes](https://afnanjhadwale.github.io/#note-6) · [Virtual lab](https://afnanjhadwale.github.io/#lab) · [Portfolio](https://afnanjhadwale.github.io/) · [ESP32 build](.github/workflows/firmware.yml)
 
-## 📘 Overview
+# AgroSmart · DSATM hackathon
 
-**AGROSMART** is an IoT-based **AI-powered smart irrigation and water management system** designed to automate irrigation using environmental sensors, weather forecasting, and intelligent decision-making.  
-It monitors soil, climate, and water level in real time, and automatically controls a water pump — optimizing water usage, reducing wastage, and helping farmers manage crops efficiently.
+One ESP32 hosts a dashboard, reads the soil and tank sensors and runs a timed pump controller. It stores a farmer profile in flash. The water budget in this version uses programmed rules.
 
-### 💡 Key Features
-- 🌦️ **Real-time Weather Integration** (OpenWeatherMap API)
-- 🌱 **Soil Moisture Monitoring**
-- 💧 **Tank Level Measurement** (HC-SR04 ultrasonic)
-- 🔆 **Temperature & Humidity** (DHT11)
-- 🧠 **AI-Based Water Budgeting** (crop, soil, temperature, humidity, rainfall)
-- 🚰 **Automatic and Manual Pump Control**
-- 🛰️ **Web Dashboard** (live data, 24-hour charts, profile, and control)
-- 🤖 **Telegram Bot Alerts & Commands**
-- 📊 **Fertilizer & Rain Prediction Advisor**
-- 💾 **Flash Storage for Farmer Profile**
-- ⚡ **Non-blocking Efficient Code with Safety Mechanisms**
+**Team** · Afnan Jhadwale, Abhishek R, Darshan and Prajwal
 
----
-
-## 🧭 System Architecture
-
-The ESP32 acts as the **central controller**, collecting data from multiple sensors, processing it locally with AI logic, fetching external weather data, and making irrigation decisions.  
-
-**High-level flow:**
-1. Sensors → ESP32 (data acquisition)
-2. ESP32 → OpenWeatherMap API (weather updates)
-3. AI core → Calculates irrigation time & fertilizer advice
-4. ESP32 → Controls pump (relay) automatically
-5. ESP32 → Sends data to Web Dashboard & Telegram Bot
-6. Farmer → Views dashboard, receives alerts, sends commands
-
----
-
-## 🧰 Hardware Requirements
-
-| Component | Quantity | Description |
-|------------|-----------|-------------|
-| ESP32 Dev Module | 1 | Wi-Fi-enabled microcontroller |
-| DHT11 Sensor | 1 | Measures temperature and humidity |
-| Soil Moisture Sensor | 1 | Reads soil wetness |
-| HC-SR04 Ultrasonic Sensor | 1 | Measures tank water level |
-| 1-Channel Relay Module | 1 | Controls the water pump |
-| Water Pump (12V) | 1 | For irrigation control |
-| Power Supply | 1 | 5V/12V regulated supply |
-| Jumper Wires & Breadboard | — | For connections |
-| External Power Source | 1 | For pump (not from ESP32) |
-
----
-
-## ⚙️ Pin Configuration
-
-| Function | GPIO Pin | Description |
-|-----------|-----------|-------------|
-| DHT11 Data | 4 | Temperature & Humidity Sensor |
-| Soil Moisture Sensor | 34 (Analog) | Soil Wetness Level |
-| Ultrasonic Trigger | 5 | Sends pulse |
-| Ultrasonic Echo | 18 | Reads return pulse |
-| Relay (Pump Control) | 16 | Controls pump (Active HIGH) |
-
----
-
-## 🪜 Circuit Connections (Overview)
-
-- **DHT11** → VCC (3.3V), GND, Data → GPIO 4  
-- **Soil Sensor** → VCC (3.3V), GND, AO → GPIO 34  
-- **HC-SR04** → VCC (5V), TRIG → GPIO 5, ECHO → GPIO 18 (use voltage divider to 3.3V)  
-- **Relay Module** → IN → GPIO 16, VCC → 5V, GND → GND  
-- **Pump** → Connected to relay’s normally open (NO) contacts  
-- **Common Ground** → All modules must share GND with ESP32  
-
-⚠️ **Safety Tips**
-- Never power the pump from ESP32.  
-- Use isolated relay modules or MOSFETs with flyback protection.  
-- Double-check voltage compatibility before powering.
-
----
-
-## 🧑‍💻 Software Setup
-
-### 1. Required Libraries
-Install these from **Arduino Library Manager**:
-```cpp
-DHT sensor library (Adafruit)
-ArduinoJson
-UniversalTelegramBot
-Preferences (built-in)
-WiFi, WebServer, WiFiClientSecure (ESP32 core)
-HTTPClient
-````
-
-### 2. Configuration (edit top of code)
-
-Before uploading, update the following:
-
-```cpp
-#define WIFI_SSID "Your_WiFi_Name"
-#define WIFI_PASSWORD "Your_WiFi_Password"
-
-#define BOT_TOKEN "Your_Telegram_Bot_Token"
-const String WEATHER_API_KEY = "Your_OpenWeatherMap_API_Key";
-const String WEATHER_CITY = "Bengaluru"; // or your city
+```mermaid
+flowchart LR
+  Inputs[DHT11, soil and tank] --> ESP[ESP32]
+  ESP <--> Flash[Preferences]
+  ESP --> Relay[Pump relay]
+  ESP <--> Web[Local dashboard]
+  Weather[Weather service] --> ESP
+  ESP <--> Bot[Telegram]
 ```
 
----
+## Start with the code
 
-## 🧩 Installation Steps (Arduino IDE)
+Use [main.c](main.c) as `local-build/station/station.ino`. The sketch reads DHT11 on GPIO 4, soil on 34, ultrasonic trigger on 5 and echo on 18. The active-high relay output uses GPIO 16.
 
-1. **Install ESP32 Board:**
+## Build with local settings
 
-   * Go to *File → Preferences* → Add this URL:
-     `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`
-   * Then open *Tools → Board → Boards Manager* → Install “ESP32”.
+The files use Arduino C++ despite their historical `.c` extensions. Make a separate Arduino sketch folder for each board and copy the corresponding source into a matching `.ino` file. Keep the original files outside those build folders.
 
-2. **Install Libraries** (Sketch → Include Library → Manage Libraries).
+1. Copy [secrets.example.h](secrets.example.h) to `secrets.h` beside each sketch. Fill in only the values that board uses. Keep local sketch copies inside the ignored `local-build/` folder.
+2. Select **ESP32 Dev Module** in the Arduino IDE. Install DHT sensor library, Adafruit Unified Sensor, ArduinoJson 6 and UniversalTelegramBot. See [the automated build](.github/workflows/firmware.yml) for the exact staging steps.
+3. Compile with the load disconnected. Use a private test network. Check readings in the serial console before connecting any actuator.
 
-3. **Open the Code** (`AGROSMART.ino`).
+The HTTP controls are a prototype. Keep network access restricted. The bot accepts incoming chat commands without an operator allowlist, so leave it unconfigured until you have added access checks. The automated build uses placeholders and does not exercise any hardware.
 
-4. **Select Board & Port**
+## Trace a session
 
-   * Board: `ESP32 Dev Module`
-   * Port: Check COM port under *Tools → Port*
+| Goal | Entry point | Expected behavior |
+| --- | --- | --- |
+| Observe | `GET /api/data` | The dashboard reads sensor data from the device. |
+| Remember a profile | [Preferences writes](main.c#L952-L973) | Settings are written to flash and loaded on subsequent starts. |
+| Inspect a watering cycle | [Control loop](main.c#L344-L372) | A low tank or elapsed duration can stop the run. |
+| Read bot commands | [Message handling](main.c#L409-L488) | Commands include `/sensors`, `/water` and `/alerts`. |
 
-5. **Upload the Code**.
+<details>
+<summary>HTTP routes and Telegram commands</summary>
 
-6. **Open Serial Monitor** (`115200 baud`) to view logs:
+| Purpose | Local HTTP | Telegram |
+| --- | --- | --- |
+| Read status | `GET /api/data` | `/sensors`, `/water`, `/alerts` |
+| Profile | `GET /api/profile_data`, `POST /api/profile` | `/ai`, `/fertilizer` for recommendations |
+| Control | `POST /api/auto`, `POST /api/pump/on`, `POST /api/pump/off` | `/auto`, `/manual`, `/pumpon`, `/pumpoff` |
 
-   ```
-   === Smart Irrigation System Starting ===
-   Connecting to WiFi...
-   WiFi connected!
-   IP Address: 192.168.x.x
-   === System Ready ===
-   ```
+See [the handler](main.c#L409-L490) for command behavior. The firmware can actuate a real relay. Use an isolated bench setup for tests.
 
----
+</details>
 
-## 🖥️ Web Dashboard
+If the page loads without readings, inspect the JSON endpoint and sensor wiring. Verify tank calibration for your container. The sketch estimates volume from dimensions and flow from a configured rate.
 
-Once ESP32 is connected to Wi-Fi:
+[Compare the three designs](https://afnanjhadwale.github.io/#note-6) · [Later ESP32 and Flask project](https://github.com/afnanjhadwale/Major_project)
 
-🔗 Open your browser and visit:
-**`http://<Your_ESP32_IP_Address>`**
-
-### Dashboard Features
-
-* 🌡️ Temperature, 💨 Humidity, 🌱 Soil Moisture
-* 💧 Tank Level in % and Liters
-* 📅 Water Usage (Daily & Total)
-* 🧠 AI Irrigation Duration and Recommendations
-* ☔ Weather and Fertilizer Advisory
-* 🧾 Farmer Profile Editor (saved to flash memory)
-* 📈 24-hour triple bar chart (Soil, Temperature, Humidity)
-
-### Example Screenshot
-
-![Dashboard Screenshot](docs/dashboard.png)
-
----
-
-## 🤖 Telegram Bot Commands
-
-### Step 1: Create Bot
-
-* Talk to `@BotFather` on Telegram → create bot → copy token.
-* Paste token in code under `#define BOT_TOKEN`.
-
-### Step 2: Send any message to your bot
-
-It will register your chat ID automatically.
-
-### Available Commands
-
-| Command             | Description                        |
-| ------------------- | ---------------------------------- |
-| `/start` or `/help` | Shows all available commands       |
-| `/sensors`          | Displays all sensor data           |
-| `/water`            | Shows water usage and tank level   |
-| `/ai`               | AI-based irrigation recommendation |
-| `/fertilizer`       | Displays fertilizer recommendation |
-| `/pumpon`           | Turns on pump manually (1hr limit) |
-| `/pumpoff`          | Turns off pump                     |
-| `/auto`             | Enables Auto Mode                  |
-| `/manual`           | Enables Manual Mode                |
-| `/alerts`           | Shows last 5 alerts                |
-
----
-
-## 🔢 AI Logic Summary
-
-AGROSMART’s AI module calculates:
-
-1. **Base water need** → from crop type & land size
-2. **Evaporation factor** → from temperature & humidity
-3. **Soil factor** → from soil type
-4. **Predicted water need** → normalized for demo tank
-5. **Irrigation time** → based on soil moisture deficit and pump flow
-6. **Weather forecast** → adjusts or pauses irrigation during rain
-7. **Fertilizer recommendation** → based on soil & weather conditions
-
-Example:
-
-```
-AI: Run pump for 45 seconds.
-Rain expected → duration halved to 22s.
-```
-
----
-
-## 🧾 Example Serial Log Output
-
-```
-[INFO] Connecting to WiFi...
-[INFO] WiFi connected. IP: 192.168.1.20
-[INFO] DHT -> Temp: 29.3°C, Hum: 68%
-[INFO] Soil Moisture: 42%
-[INFO] Tank Level: 73% (0.36 L)
-[AI] Recommendation: Run pump for 35s
-[Pump] Started (Auto)
-[ALERT] Rain expected, irrigation paused.
-```
-
----
-
-## 🧠 Web APIs for Developers
-
-| Endpoint            | Method | Description                  |
-| ------------------- | ------ | ---------------------------- |
-| `/api/data`         | GET    | Returns all live data (JSON) |
-| `/api/profile_data` | GET    | Returns farmer profile       |
-| `/api/profile`      | POST   | Updates profile (JSON body)  |
-| `/api/pump/on`      | POST   | Turns on pump                |
-| `/api/pump/off`     | POST   | Turns off pump               |
-| `/api/auto`         | POST   | Toggles auto/manual mode     |
-
-**Example:**
-
-```bash
-curl -X POST http://192.168.x.x/api/pump/on
-```
-
----
-
-## 🧰 Troubleshooting
-
-| Problem                   | Cause                          | Fix                         |
-| ------------------------- | ------------------------------ | --------------------------- |
-| Wi-Fi not connecting      | Wrong credentials / 5GHz Wi-Fi | Use 2.4GHz network          |
-| DHT returns 0 or NAN      | Reading too fast               | Increase interval to >2s    |
-| Soil readings unstable    | Resistive sensor corrosion     | Use capacitive type         |
-| Ultrasonic distance wrong | 5V echo damaging ESP32         | Use voltage divider         |
-| Pump not turning on       | Relay wiring / active state    | Verify RELAY_ACTIVE_STATE   |
-| Telegram not working      | Bot not started                | Send first message manually |
-| No weather data           | Invalid API key                | Check OpenWeatherMap key    |
-
----
-
-## 🔒 Safety & Best Practices
-
-* Use **opto-isolated relays** or **MOSFET drivers**.
-* Separate power for pump and logic circuits.
-* Enclose setup in a **waterproof box**.
-* Add **fuse or circuit breaker** for pump line.
-* Use **sensors rated for outdoor use**.
-
----
-
-## 🚀 Future Improvements
-
-* ✅ MQTT / Cloud data logging (Firebase / ThingsBoard)
-* ✅ Multi-user authentication
-* ✅ Integration with GSM (SMS alerts)
-* ✅ Enhanced AI model for seasonal prediction
-* ✅ Solar-powered operation with sleep cycles
-
----
-
-## 📚 License
-
-```
-MIT License  
-Copyright (c) 2025  
-Developed by Afnan Jhadwale, Abhishek R, Darshan, and Prajwal  
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files...
-```
-
----
-
-## 📞 Contact
-
-For technical help, collaboration, or demo requests:
-
-**📧 Email:** [[afnanjhadwale@gmail.com](mailto:afnanjhadwale@gmail.com)]
-**💻 GitHub:** [AfnanJhadwale](https://github.com/AfnanJhadwale)
-
----
-
-## 🏁 Summary
-
-AGROSMART integrates **IoT**, **AI**, and **weather intelligence** into a single platform that provides:
-
-* **Smart irrigation automation**
-* **Water budgeting**
-* **Real-time monitoring**
-* **Farmer-friendly interfaces**
-
-It represents a scalable solution for **rural smart farming**, empowering farmers to **save water**, **reduce costs**, and **increase productivity**.
-
-![System Diagram](docs/system-diagram.png)
-![Hardware Setup](docs/hardware-setup.jpg)
+MIT License · Copyright 2025 Afnan Jhadwale, Abhishek R, Darshan and Prajwal

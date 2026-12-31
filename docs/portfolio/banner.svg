@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="324" viewBox="0 0 1280 324" role="img" aria-labelledby="name">
+<title id="name">AgroSmart station · DSATM   /   ESP32   /   TELEGRAM</title>
+<defs>
+  <linearGradient id="base" x2="1" y2="1"><stop stop-color="#10263a"/><stop offset=".55" stop-color="#0a1929"/><stop offset="1" stop-color="#081220"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#00bfa5" stop-opacity=".21"/><stop offset="1" stop-color="#00bfa5" stop-opacity="0"/></radialGradient>
+  <linearGradient id="chip" x2=".7" y2="1"><stop stop-color="#2a475b"/><stop offset=".47" stop-color="#132a3b"/><stop offset="1" stop-color="#0b1a2e"/></linearGradient>
+  <linearGradient id="pin" x2="0" y2="1"><stop stop-color="#567e91"/><stop offset=".4" stop-color="#ccede7"/><stop offset="1" stop-color="#476a80"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.05" fill="#87cdd3" opacity=".17"/></pattern>
+  <clipPath id="frame"><rect width="1280" height="324" rx="20"/></clipPath>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .signal {animation:travel 5s linear infinite}
+  .led {animation:pulse 3s ease-in-out infinite}
+  @keyframes travel {to {stroke-dashoffset:-430}}
+  @keyframes pulse {50% {opacity:.35}}
+}
+</style>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="1280" height="324" rx="0" fill="url(#base)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="324" rx="0" fill="url(#grid)" stroke="none" stroke-width="1"/>
+<circle cx="1005" cy="162" r="310" fill="url(#light)" stroke="none" stroke-width="1"/>
+<text x="56" y="87" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="600" letter-spacing="2" text-anchor="start" fill="#67f4d4">AJ    /    DSATM   /   ESP32   /   TELEGRAM</text>
+<text x="53" y="187" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="700" letter-spacing="-2.8" text-anchor="start" fill="#f2f9ff">AgroSmart station</text>
+<text x="56" y="256" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start" fill="#acc5d5">Afnan Jhadwale    ·    Embedded systems</text>
+<rect x="814" y="40" width="415" height="244" rx="18" fill="#09202b" stroke="#345565" stroke-width="2"/>
+<path d="M854 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M895 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M936 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M977 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1018 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1059 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1100 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1141 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M1182 52v220" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 72h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 102h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 132h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 162h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 192h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 222h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M829 252h382" stroke="#183644" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M835 216 V216h31 V177h31 V177h31 V216h31 V177h31 V177h31 V216h31 V177h31 V177h31 V216h31 V177h31 V216h31" stroke="#67f4d4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M835 115 L839 121 L843 126 L847 131 L851 135 L855 139 L859 141 L863 143 L867 143 L871 143 L875 142 L879 140 L883 138 L887 136 L891 134 L895 132 L899 131 L903 130 L907 129 L911 129 L915 129 L919 130 L923 130 L927 130 L931 131 L935 130 L939 129 L943 128 L947 125 L951 122 L955 118 L959 113 L963 108 L967 103 L971 98 L975 93 L979 89 L983 85 L987 82 L991 81 L995 80 L999 80 L1003 82 L1007 84 L1011 87 L1015 91 L1019 95 L1023 98 L1027 102 L1031 106 L1035 108 L1039 111 L1043 113 L1047 114 L1051 114 L1055 115 L1059 115 L1063 115 L1067 115 L1071 116 L1075 117 L1079 119 L1083 121 L1087 124 L1091 127 L1095 131 L1099 135 L1103 139 L1107 142 L1111 145 L1115 148 L1119 149 L1123 150 L1127 150 L1131 148 L1135 146 L1139 142 L1143 138 L1147 133 L1151 128 L1155 123 L1159 118 L1163 113 L1167 109 L1171 105 L1175 103 L1179 101 L1183 100 L1187 99 L1191 99 L1195 100 L1199 100 L1203 101 L1207 101" stroke="#84bac8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="837" y="260" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="600" letter-spacing="1" text-anchor="start" fill="#67f4d4">CH 01</text>
+<text x="1204" y="260" font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="600" letter-spacing="1" text-anchor="end" fill="#acc5d5">PUMP</text>
+</g>
+</svg>

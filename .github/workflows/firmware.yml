@@ -1,0 +1,27 @@
+name: ESP32 build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  station:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.4.1
+      - name: Install ESP32 toolchain
+        run: |
+          index=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$index"
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$index"
+          arduino-cli lib install "DHT sensor library@1.4.7" "ArduinoJson@6.21.5" "UniversalTelegramBot@1.3.0"
+      - name: Compile a temporary sketch with example configuration
+        run: |
+          mkdir -p "build/station"
+          cp main.c build/station/station.ino
+          cp secrets.example.h build/station/secrets.h
+          arduino-cli compile --fqbn esp32:esp32:esp32 --jobs 2 build/station

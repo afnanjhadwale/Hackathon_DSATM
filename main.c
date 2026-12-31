@@ -15,12 +15,12 @@
 #include <Preferences.h>
 #include <ArduinoJson.h>
 
-// ======== CONFIG - from user ========
-#define WIFI_SSID "abcd" // *CHANGE THIS*
-#define WIFI_PASSWORD "12345678" // *CHANGE THIS*
+// Local configuration
+#include "secrets.h"
 
-#define BOT_TOKEN "8350601538:AAAHTc1fpRKBm7XEdUYXwzKBiLSq2xT3StVw" 
-const String WEATHER_API_KEY = "6929ff9c9300336462813ae4059e2deac1";
+
+
+const String WEATHER_API_KEY = WEATHER_API_KEY_VALUE;
 const String WEATHER_CITY = "Bengaluru"; // City for OpenWeatherMap
 
 // ===== pins =====

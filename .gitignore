@@ -1,0 +1,4 @@
+secrets.h
+local-build/
+*.bin
+*.elf

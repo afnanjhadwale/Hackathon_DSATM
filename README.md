@@ -4,7 +4,9 @@
 
 [Project notes](https://afnanjhadwale.github.io/#note-6) · [Virtual lab](https://afnanjhadwale.github.io/#lab) · [Portfolio](https://afnanjhadwale.github.io/) · [ESP32 build](.github/workflows/firmware.yml)
 
-# AgroSmart · DSATM hackathon
+# AgroSmart · DSATM Hackathon 2025
+
+**Top 4 of 164 teams** · [Compare the three AgroSmart prototypes](https://afnanjhadwale.github.io/#note-6)
 
 One ESP32 hosts a dashboard, reads the soil and tank sensors and runs a timed pump controller. It stores a farmer profile in flash. The water budget in this version uses programmed rules.
 
